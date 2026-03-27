@@ -15,9 +15,9 @@ import AdminLayout from "../components/layout/AdminLayout";
 
 const CONFIG = {
   APPS_SCRIPT_URL:
-    "https://script.google.com/macros/s/AKfycbyG8qF-ShejK46Qlx10ZB5G9s0V9Gh6f8eMmLHI_oL4BcqiL88MLGWzYlnnyfHa0hsFhA/exec",
+    "https://script.google.com/macros/s/AKfycbxCxFYuMIPIrVjIt5WHjJxnJKTsVjyDoWBS1qK9Gfyz5M5msALDLr83_HYy-wNdTIw/exec",
 
-  DRIVE_FOLDER_ID: "1vyjH9ZFEzplMJVnjgGbbDpSfZ_Toj6-Z",
+  DRIVE_FOLDER_ID: "1Rve1Si8r4kwbW_V4sU9cLTWdzBVWyRu3",
 
   SOURCE_SHEET_NAME: "DELEGATION",
   TARGET_SHEET_NAME: "DELEGATION DONE",

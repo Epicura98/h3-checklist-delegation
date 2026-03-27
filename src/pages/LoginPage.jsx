@@ -43,13 +43,13 @@ const LoginPage = () => {
   useEffect(() => {
     const fetchMasterData = async () => {
       const SCRIPT_URL =
-        "https://script.google.com/macros/s/AKfycbyG8qF-ShejK46Qlx10ZB5G9s0V9Gh6f8eMmLHI_oL4BcqiL88MLGWzYlnnyfHa0hsFhA/exec";
+        "https://script.google.com/macros/s/AKfycbxCxFYuMIPIrVjIt5WHjJxnJKTsVjyDoWBS1qK9Gfyz5M5msALDLr83_HYy-wNdTIw/exec";
 
       try {
         setIsDataLoading(true);
 
         // Get the spreadsheet ID from your Apps Script
-        const SPREADSHEET_ID = "1OhcheEoNwI4h8g3uBAoAr8RQqLqYIAwYsOEpDGgT7sA";
+        const SPREADSHEET_ID = "1XMh42hYEh3B2AOTHIpghdBPqneWrjoZK9__WUqC3HXI";
 
         // Construct the URL to read the sheet data directly
         const sheetUrl = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:json&sheet=master&headers=1`;
@@ -155,8 +155,8 @@ const LoginPage = () => {
 
   const logAttendance = async (username, role) => {
     const SCRIPT_URL =
-      "https://script.google.com/macros/s/AKfycbyG8qF-ShejK46Qlx10ZB5G9s0V9Gh6f8eMmLHI_oL4BcqiL88MLGWzYlnnyfHa0hsFhA/exec";
-    const SPREADSHEET_ID = "1OhcheEoNwI4h8g3uBAoAr8RQqLqYIAwYsOEpDGgT7sA";
+      "https://script.google.com/macros/s/AKfycbxCxFYuMIPIrVjIt5WHjJxnJKTsVjyDoWBS1qK9Gfyz5M5msALDLr83_HYy-wNdTIw/exec";
+    const SPREADSHEET_ID = "1XMh42hYEh3B2AOTHIpghdBPqneWrjoZK9__WUqC3HXI";
 
     try {
       // Step 1: Fetch sheet data using GVIZ to find the user's row

@@ -88,7 +88,7 @@ export default function AdminDashboard() {
   const fetchUserProfileFromSheets = async (username) => {
     try {
       // Fetch from master sheet for email
-      const masterResponse = await fetch(`https://docs.google.com/spreadsheets/d/1OhcheEoNwI4h8g3uBAoAr8RQqLqYIAwYsOEpDGgT7sA/gviz/tq?tqx=out:json&sheet=master`);
+      const masterResponse = await fetch(`https://docs.google.com/spreadsheets/d/1XMh42hYEh3B2AOTHIpghdBPqneWrjoZK9__WUqC3HXI/gviz/tq?tqx=out:json&sheet=master`);
 
       if (!masterResponse.ok) {
         throw new Error(`Failed to fetch master sheet data: ${masterResponse.status}`);
@@ -126,7 +126,7 @@ export default function AdminDashboard() {
       }
 
       // If no image found in master sheet, try WhatsApp sheet
-      const whatsappResponse = await fetch(`https://docs.google.com/spreadsheets/d/1OhcheEoNwI4h8g3uBAoAr8RQqLqYIAwYsOEpDGgT7sA/gviz/tq?tqx=out:json&sheet=Whatsapp`);
+      const whatsappResponse = await fetch(`https://docs.google.com/spreadsheets/d/1XMh42hYEh3B2AOTHIpghdBPqneWrjoZK9__WUqC3HXI/gviz/tq?tqx=out:json&sheet=Whatsapp`);
 
       if (!whatsappResponse.ok) {
         throw new Error(`Failed to fetch Whatsapp sheet data: ${whatsappResponse.status}`);
@@ -208,7 +208,7 @@ export default function AdminDashboard() {
   const fetchAllStaffProfiles = async () => {
     try {
       // 1. Fetch from Master Sheet
-      const masterResponse = await fetch(`https://docs.google.com/spreadsheets/d/1OhcheEoNwI4h8g3uBAoAr8RQqLqYIAwYsOEpDGgT7sA/gviz/tq?tqx=out:json&sheet=master`);
+      const masterResponse = await fetch(`https://docs.google.com/spreadsheets/d/1XMh42hYEh3B2AOTHIpghdBPqneWrjoZK9__WUqC3HXI/gviz/tq?tqx=out:json&sheet=master`);
 
       const imagesMap = {};
 
@@ -237,7 +237,7 @@ export default function AdminDashboard() {
       // 2. Fetch from WhatsApp Sheet (to fill gaps or overwrite if needed - prioritizing Master generally, but here treating as supplement)
       // Actually, let's stick to Master as primary source. If needed, we can check Whatsapp too.
       // Let's check Whatsapp too for completeness as per user profile logic
-      const whatsappResponse = await fetch(`https://docs.google.com/spreadsheets/d/1OhcheEoNwI4h8g3uBAoAr8RQqLqYIAwYsOEpDGgT7sA/gviz/tq?tqx=out:json&sheet=Whatsapp`);
+      const whatsappResponse = await fetch(`https://docs.google.com/spreadsheets/d/1XMh42hYEh3B2AOTHIpghdBPqneWrjoZK9__WUqC3HXI/gviz/tq?tqx=out:json&sheet=Whatsapp`);
 
       if (whatsappResponse.ok) {
         const whatsappText = await whatsappResponse.text();
@@ -312,7 +312,7 @@ export default function AdminDashboard() {
       const base64Data = await convertToBase64(selectedFile);
 
       // Upload to Google Drive and update sheet in one call
-      const uploadResponse = await fetch('https://script.google.com/macros/s/AKfycbyG8qF-ShejK46Qlx10ZB5G9s0V9Gh6f8eMmLHI_oL4BcqiL88MLGWzYlnnyfHa0hsFhA/exec', {
+      const uploadResponse = await fetch('https://script.google.com/macros/s/AKfycbxCxFYuMIPIrVjIt5WHjJxnJKTsVjyDoWBS1qK9Gfyz5M5msALDLr83_HYy-wNdTIw/exec', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
@@ -322,7 +322,7 @@ export default function AdminDashboard() {
           base64Data: base64Data,
           fileName: `profile_${username}_${Date.now()}.${selectedFile.name.split('.').pop()}`,
           mimeType: selectedFile.type,
-          folderId: '1vyjH9ZFEzplMJVnjgGbbDpSfZ_Toj6-Z', // Your specified folder ID
+          folderId: '1Rve1Si8r4kwbW_V4sU9cLTWdzBVWyRu3', // Your specified folder ID
           username: username
         })
       });
@@ -555,7 +555,7 @@ export default function AdminDashboard() {
     const username = sessionStorage.getItem('username');
 
     try {
-      const response = await fetch(`https://docs.google.com/spreadsheets/d/1OhcheEoNwI4h8g3uBAoAr8RQqLqYIAwYsOEpDGgT7sA/gviz/tq?tqx=out:json&sheet=${sheetName}`, { signal });
+      const response = await fetch(`https://docs.google.com/spreadsheets/d/1XMh42hYEh3B2AOTHIpghdBPqneWrjoZK9__WUqC3HXI/gviz/tq?tqx=out:json&sheet=${sheetName}`, { signal });
 
       if (!response.ok) {
         throw new Error(`Failed to fetch ${sheetName} sheet data: ${response.status}`);
@@ -1222,16 +1222,16 @@ export default function AdminDashboard() {
                 </div>
               ) : (
                 <div className="relative group">
-                  {/* <div
-                    className="w-15 h-15 rounded-full bg-purple-500 flex items-center justify-center border-2 border-purple-600 cursor-pointer transition-all duration-200 group-hover:brightness-75"
+                  <div
+                    className="w-15 h-15 rounded-full bg-purple-500 flex items-center justify-center border-2 border-purple-600 cursor-pointer transition-all duration-200 group-hover:brightness-75 shadow-md"
                     style={{ width: "60px", height: "60px" }}
-                    onClick={() => setShowLinkInputModal(true)}
+                    onClick={() => setShowImageUploadModal(true)}
                   >
-                    <User className="h-6 w-6 text-white" />
-                  </div> */}
+                    <Users className="h-6 w-6 text-white" />
+                  </div>
                   <div
                     className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-black bg-opacity-30 rounded-full cursor-pointer"
-                    onClick={() => setShowLinkInputModal(true)}
+                    onClick={() => setShowImageUploadModal(true)}
                   >
                     <Edit3 className="h-5 w-5 text-white" />
                   </div>
